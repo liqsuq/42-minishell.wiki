@@ -1,1 +1,1 @@
-Welcome to the minishell wiki!
+# コードの大まかな構造
