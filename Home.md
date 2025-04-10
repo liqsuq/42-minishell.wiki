@@ -1,2 +1,46 @@
 # 大まかなコードフロー
 ![minishell構造](https://github.com/user-attachments/assets/a2d2a8c5-5ed2-4878-a208-e980052ecd10)
+
+# EBNF(バッカス・ナウア記法)
+
+```
+<PARSE> ::= <PIPELINE>
+
+<PIPELINE> ::= <SIMPLE_CMD>
+             | <SIMPLE_CMD> '|' <PIPELINE>
+
+<SIMPLE_CMD> ::= <CMDELEM>+
+
+<CMDELEM> ::= <CMDWORD>
+            | <REDIRECT>
+
+<CMDWORD> ::= <WORD>+
+
+<REDIRECT> ::= '>' <WORD>
+             | '<' <WORD>
+             | '>>' <WORD>
+             | '<<' <WORD>
+```
+
+# 参考資料
+## Webページ
+[Man page of BASH](https://linuxjm.sourceforge.io/html/GNU_bash/man1/bash.1.html)\
+[bashソースコード](https://ftp.gnu.org/gnu/bash/)\
+[シェル実装の課題を完走した - JUNのブログ](https://jun-networks.hatenablog.com/entry/2021/07/02/034002)\
+[minishellの作り方](https://usatie.notion.site/minishell-29921d3ea13447ad897349acd5733d5e)\
+[minishellをどこから手を付けていいのか分からない人へ(pipex, Exam Rank 04)](https://zenn.dev/grigri_grin/articles/54152e7b9e11f8)\
+![the_architecure_of_bash](https://github.com/user-attachments/assets/89b58ce6-aeea-46c7-b300-3c6107e18d1f)\
+[The Architecture of Open Source Applications - The Borne-Again Shell](https://m-takagi.github.io/aosa-ja/aosa.pdf#page=53)\
+[The GNU Readline Libraryを使った - メモの日々(2008-03-19)](http://ogawa.s18.xrea.com/tdiary/20080319p02.html)\
+[コマンドラインツールを書くなら知っておきたい Bash の 予約済み Exit Code #Zsh - Qiita](https://qiita.com/Linda_pp/items/1104d2d9a263b60e104b)\
+[低レイヤを知りたい人のためのCコンパイラ作成入門](https://www.sigbus.info/compilerbook)\
+[構文解析 - アルゴリズム講習会](https://dai1741.github.io/maximum-algo-2012/docs/parsing/)
+
+## 書籍
+[詳解UNIXプログラミング(原題: Advanced Programming in the UNIX Environment)](https://www.amazon.co.jp/dp/4798134880/?coliid=I2SYHWXFFU6PKD&colid=36BZO7MSE5U02&psc=0&ref_=list_c_wl_lv_ov_lig_dp_it)\
+[Linuxプログラミングインタフェース(原題: The Linux Programming Interface)](https://www.amazon.co.jp/dp/487311585X?ref=ppx_yo2ov_dt_b_fed_asin_title)
+
+
+
+
+
