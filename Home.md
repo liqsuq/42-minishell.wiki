@@ -22,6 +22,37 @@
              | '<<' <WORD>
 ```
 
+# コマンドに渡された引数を確認する(print_args)
+print_args.c:
+```
+#include <stdio.h>
+int main(int argc, char **argv) {
+    printf("Num: %d\n", argc);
+    for (int i = 0; i < argc; i++) {
+        printf("Arg %d: \"%s\"\n", i, argv[i]);
+    }
+    return 0;
+}
+```
+実行例:
+```bash
+$ cc -o print_args print_args.c
+$ ./print_args test1 test2 test3
+Num: 4
+Arg 0: "./print_args"
+Arg 1: "test1"
+Arg 2: "test2"
+Arg 3: "test3"
+$ ./print_args "" '' "    "
+Num: 4
+Arg 0: "./print_args"
+Arg 1: ""
+Arg 2: ""
+Arg 3: "    "
+```
+
+
+
 # 参考資料
 ## Webページ
 [Man page of BASH](https://linuxjm.sourceforge.io/html/GNU_bash/man1/bash.1.html)\
