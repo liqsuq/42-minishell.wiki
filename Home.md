@@ -1,5 +1,5 @@
 # 大まかなコードフロー
-![minishell構造](https://github.com/user-attachments/assets/a2d2a8c5-5ed2-4878-a208-e980052ecd10)
+<img alt="minishell構造" src="https://github.com/user-attachments/assets/a2d2a8c5-5ed2-4878-a208-e980052ecd10" width="80%">
 
 # EBNF(バッカス・ナウア記法)
 
@@ -51,7 +51,23 @@ Arg 2: ""
 Arg 3: "    "
 ```
 
+# GitHubフローの基本的な流れ
 
+文章でよくある「背景・本文・結論」を「Issue・Branch・PR」に見立てるといいのかも。
+本文が素のコードなのがなんともエンジニアらしい。
+
+()内はリポジトリの運用方針による。
+
+1. (課題認識をIssueにする)
+<img alt="issue" src="https://github.com/user-attachments/assets/9b1a58ea-4f50-4a0e-8403-9efad064c9ca" width="50%">
+
+2. mainからブランチを作成する(ブランチ名は明瞭簡潔に作業者が分かるように)
+3. ブランチで変更をコミットしてリモートにプッシュする
+4. プッシュしたブランチでプルリクエストする
+<img alt="PR" src="https://github.com/user-attachments/assets/70cd35fe-fa00-49d0-bb94-dd7771ad8633" width="50%">
+
+5. (プルリクエストのレビューを依頼する)
+6. (コード所有者が)レビュー承認されたブランチをmainにマージする
 
 # 参考資料
 ## Webページ
@@ -60,7 +76,7 @@ Arg 3: "    "
 [シェル実装の課題を完走した - JUNのブログ](https://jun-networks.hatenablog.com/entry/2021/07/02/034002)\
 [minishellの作り方](https://usatie.notion.site/minishell-29921d3ea13447ad897349acd5733d5e)\
 [minishellをどこから手を付けていいのか分からない人へ(pipex, Exam Rank 04)](https://zenn.dev/grigri_grin/articles/54152e7b9e11f8)\
-![the_architecure_of_bash](https://github.com/user-attachments/assets/89b58ce6-aeea-46c7-b300-3c6107e18d1f)\
+<img alt="the_architecure_of_bash" src="https://github.com/user-attachments/assets/89b58ce6-aeea-46c7-b300-3c6107e18d1f" width="60%">\
 [The Architecture of Open Source Applications - The Borne-Again Shell](https://m-takagi.github.io/aosa-ja/aosa.pdf#page=53)\
 [The GNU Readline Libraryを使った - メモの日々(2008-03-19)](http://ogawa.s18.xrea.com/tdiary/20080319p02.html)\
 [コマンドラインツールを書くなら知っておきたい Bash の 予約済み Exit Code #Zsh - Qiita](https://qiita.com/Linda_pp/items/1104d2d9a263b60e104b)\
