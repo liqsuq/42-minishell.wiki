@@ -53,7 +53,7 @@ Arg 3: "    "
 
 # GitHubフローの基本的な流れ
 
-文章でよくある「背景・本文・結論」を「Issue・Branch・PR」に見立てるといいのかも。
+文書でよくある「背景・本文・結論」を「Issue・Branch・PR」に見立てるといいのかも。
 本文が素のコードなのがなんともエンジニアらしい。
 
 ()内はリポジトリの運用方針による。
@@ -67,7 +67,9 @@ Arg 3: "    "
 <img alt="PR" src="https://github.com/user-attachments/assets/70cd35fe-fa00-49d0-bb94-dd7771ad8633" width="50%">
 
 5. (プルリクエストのレビューを依頼する)
-6. (コード所有者が)レビュー承認されたブランチをmainにマージする
+<img alt="review" src="https://github.com/user-attachments/assets/31fe7bbd-8af1-4672-b130-9c16b9ad3b2b" width="50%">
+
+6. レビュー承認されたブランチをmainにマージする
 
 # 参考資料
 ## Webページ
