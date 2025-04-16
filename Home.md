@@ -69,7 +69,9 @@ Arg 3: "    "
 5. (プルリクエストのレビューを依頼する)
 <img alt="review" src="https://github.com/user-attachments/assets/31fe7bbd-8af1-4672-b130-9c16b9ad3b2b" width="50%">
 
-6. レビュー承認されたブランチをmainにマージする
+6. (レビューを行って問題が無ければapproveを行う)
+
+6. PRをmainにマージする
 
 # 参考資料
 ## Webページ
