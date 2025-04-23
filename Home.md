@@ -71,7 +71,60 @@ Arg 3: "    "
 
 6. (レビューを行って問題が無ければapproveを行う)
 
-6. PRをmainにマージする
+7. PRをmainにマージする
+
+# デバッグ関数
+```
+void	print_argv(char **str)
+{
+	int	i;
+
+	i = -1;
+	while (str[++i])
+		printf("str[%d]: \"%s\"\n", i, str[i]);
+}
+
+void	print_env(t_env *env)
+{
+	printf("start print_env\n");
+	printf("=======================================================\n");
+	while (env)
+	{
+		printf("env->key: %s, env->value: \"%s\"\n", env->key, env->value);
+		env = env->next;
+	}
+}
+
+void	print_token(t_token *token)
+{
+	if (token == NULL)
+		return ;
+	printf("token: %d, word: \"%s\"\n", token->kind, token->word);
+	print_token(token->next);
+}
+
+void	print_node(t_node *node)
+{
+	if (node == NULL)
+		return ;
+	if (node->args)
+	{
+		printf("node: %d, args:\n", node->kind);
+		print_token(node->args);
+	}
+	if (node->redirects)
+		print_redir(node->redirects);
+	print_node(node->next);
+}
+
+void	print_redir(t_node *redir)
+{
+	if (redir == NULL)
+		return ;
+	printf("redir: %d, args: \"%s\"\n", redir->args->kind, redir->args->word);
+	print_redir(redir->next);
+}
+```
 
 # 参考資料
 ## Webページ
