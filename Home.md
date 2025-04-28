@@ -70,6 +70,7 @@ Arg 3: "    "
 <img alt="review" src="https://github.com/user-attachments/assets/31fe7bbd-8af1-4672-b130-9c16b9ad3b2b" width="50%">
 
 6. (レビューを行って問題が無ければapproveを行う)
+<img alt="approve" src="https://github.com/user-attachments/assets/eddcc2f7-3a55-43f2-9d5a-44d39d79e14d" width="50%">
 
 7. PRをmainにマージする
 
