@@ -73,8 +73,11 @@ Arg 3: "    "
 <img alt="approve" src="https://github.com/user-attachments/assets/eddcc2f7-3a55-43f2-9d5a-44d39d79e14d" width="50%">
 
 7. PRをmainにマージする
+<img alt="merge" src="https://github.com/user-attachments/assets/ef928ccb-23dc-4c74-b38c-23d73efbc612" width="50%">
+
 
 # デバッグ関数
+
 ```
 void	print_argv(char **str)
 {
