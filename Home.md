@@ -130,6 +130,25 @@ void	print_redir(t_node *redir)
 }
 ```
 
+# ねこ式カンマ演算子
+
+```
+char	*ft_strndup(const char *s, size_t n)
+{
+	char	*c;
+	char	*ret;
+
+	c = malloc(n + 1);
+	if (c == NULL)
+		return (NULL);
+	ret = c;
+	while (*s && n)
+		*c++ = (n--, *s++);
+	*c = '\0';
+	return (ret);
+}
+```
+
 # 参考資料
 ## Webページ
 [Man page of BASH](https://linuxjm.sourceforge.io/html/GNU_bash/man1/bash.1.html)\
