@@ -76,7 +76,7 @@ Arg 3: "    "
 <img alt="merge" src="https://github.com/user-attachments/assets/ef928ccb-23dc-4c74-b38c-23d73efbc612" width="50%">
 
 
-# デバッグ関数
+# デバッグ関数(退避)
 
 ```
 void	print_argv(char **str)
