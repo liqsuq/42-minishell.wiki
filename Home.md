@@ -1,5 +1,5 @@
 # 大まかなコードフロー
-<img alt="minishell構造" src="https://github.com/user-attachments/assets/a2d2a8c5-5ed2-4878-a208-e980052ecd10" width="80%">
+<img alt="minishell構造" src="https://github.com/user-attachments/assets/a9ce4137-807e-49de-9543-c0888a05616d" width="80%">
 
 # EBNF(バッカス・ナウア記法)
 
