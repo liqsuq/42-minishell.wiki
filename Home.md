@@ -79,38 +79,35 @@ Arg 3: "    "
 # デバッグ関数(退避)
 
 ```
-void	print_argv(char **str)
-{
-	int	i;
-
-	i = -1;
-	while (str[++i])
-		printf("str[%d]: \"%s\"\n", i, str[i]);
+static void print_argv(char **str) {
+	for (int i = 0; str[i] != NULL; i++)
+		printf("arg[%d]: \"%s\"\n", i, str[i]);
 }
 
-void	print_env(t_env *env)
-{
-	printf("start print_env\n");
-	printf("=======================================================\n");
-	while (env)
-	{
-		printf("env->key: %s, env->value: \"%s\"\n", env->key, env->value);
-		env = env->next;
-	}
+static void print_env_recursive(t_env *env) {
+	if (env == NULL)
+		return;
+	printf("key: %s, value: \"%s\"\n", env->key, env->value);
+	print_env_recursive(env->next);
 }
 
-void	print_token(t_token *token)
-{
+static void print_token(t_token *token) {
 	if (token == NULL)
-		return ;
+		return;
 	printf("token: %d, word: \"%s\"\n", token->kind, token->word);
 	print_token(token->next);
 }
 
-void	print_node(t_node *node)
-{
+static void print_redir(t_node *redir) {
+	if (redir == NULL)
+		return;
+	printf("redir: %d, args: \"%s\"\n", redir->args->kind, redir->args->word);
+	print_redir(redir->next);
+}
+
+static void print_node(t_node *node) {
 	if (node == NULL)
-		return ;
+		return;
 	if (node->args)
 	{
 		printf("node: %d, args:\n", node->kind);
@@ -119,14 +116,6 @@ void	print_node(t_node *node)
 	if (node->redirects)
 		print_redir(node->redirects);
 	print_node(node->next);
-}
-
-void	print_redir(t_node *redir)
-{
-	if (redir == NULL)
-		return ;
-	printf("redir: %d, args: \"%s\"\n", redir->args->kind, redir->args->word);
-	print_redir(redir->next);
 }
 ```
 
