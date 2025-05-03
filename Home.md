@@ -84,11 +84,11 @@ static void print_argv(char **str) {
 		printf("arg[%d]: \"%s\"\n", i, str[i]);
 }
 
-static void print_env_recursive(t_env *env) {
+static void print_env(t_env *env) {
 	if (env == NULL)
 		return;
 	printf("key: %s, value: \"%s\"\n", env->key, env->value);
-	print_env_recursive(env->next);
+	print_env(env->next);
 }
 
 static void print_token(t_token *token) {
