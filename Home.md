@@ -22,6 +22,30 @@
              | '<<' <WORD>
 ```
 
+# GitHubフローの基本的な流れ
+
+文書でよくある「背景・本文・結論」を「Issue・Branch・PR」に見立てるといいのかも。
+本文が素のコードなのがなんともエンジニアらしい。
+
+()内はリポジトリの運用方針による。
+
+1. (課題認識をIssueにする)
+<img alt="issue" src="https://github.com/user-attachments/assets/9b1a58ea-4f50-4a0e-8403-9efad064c9ca" width="50%">
+
+2. mainからブランチを作成する(ブランチ名は明瞭簡潔に作業者が分かるように)
+3. ブランチで変更をコミットしてリモートにプッシュする
+4. プッシュしたブランチでプルリクエストする
+<img alt="PR" src="https://github.com/user-attachments/assets/70cd35fe-fa00-49d0-bb94-dd7771ad8633" width="50%">
+
+5. (プルリクエストのレビューを依頼する)
+<img alt="review" src="https://github.com/user-attachments/assets/31fe7bbd-8af1-4672-b130-9c16b9ad3b2b" width="50%">
+
+6. (レビューを行って問題が無ければapproveを行う)
+<img alt="approve" src="https://github.com/user-attachments/assets/eddcc2f7-3a55-43f2-9d5a-44d39d79e14d" width="50%">
+
+7. PRをmainにマージする
+<img alt="merge" src="https://github.com/user-attachments/assets/ef928ccb-23dc-4c74-b38c-23d73efbc612" width="50%">
+
 # コマンドに渡された引数を確認する(print_args)
 print_args.c:
 ```
@@ -50,31 +74,6 @@ Arg 1: ""
 Arg 2: ""
 Arg 3: "    "
 ```
-
-# GitHubフローの基本的な流れ
-
-文書でよくある「背景・本文・結論」を「Issue・Branch・PR」に見立てるといいのかも。
-本文が素のコードなのがなんともエンジニアらしい。
-
-()内はリポジトリの運用方針による。
-
-1. (課題認識をIssueにする)
-<img alt="issue" src="https://github.com/user-attachments/assets/9b1a58ea-4f50-4a0e-8403-9efad064c9ca" width="50%">
-
-2. mainからブランチを作成する(ブランチ名は明瞭簡潔に作業者が分かるように)
-3. ブランチで変更をコミットしてリモートにプッシュする
-4. プッシュしたブランチでプルリクエストする
-<img alt="PR" src="https://github.com/user-attachments/assets/70cd35fe-fa00-49d0-bb94-dd7771ad8633" width="50%">
-
-5. (プルリクエストのレビューを依頼する)
-<img alt="review" src="https://github.com/user-attachments/assets/31fe7bbd-8af1-4672-b130-9c16b9ad3b2b" width="50%">
-
-6. (レビューを行って問題が無ければapproveを行う)
-<img alt="approve" src="https://github.com/user-attachments/assets/eddcc2f7-3a55-43f2-9d5a-44d39d79e14d" width="50%">
-
-7. PRをmainにマージする
-<img alt="merge" src="https://github.com/user-attachments/assets/ef928ccb-23dc-4c74-b38c-23d73efbc612" width="50%">
-
 
 # デバッグ関数(退避)
 
