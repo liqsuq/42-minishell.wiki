@@ -152,7 +152,7 @@ char	*ft_strndup(const char *s, size_t n)
 [低レイヤを知りたい人のためのCコンパイラ作成入門](https://www.sigbus.info/compilerbook)\
 [構文解析 - アルゴリズム講習会](https://dai1741.github.io/maximum-algo-2012/docs/parsing/)
 [POSIX.1-2024 仕様書](https://pubs.opengroup.org/onlinepubs/9799919799/)\
-↑Linuxが互換を目指している(た？)Unixが満たすべき仕様・bashもPOSIX互換を標榜している(追加機能もいっぱいある)
+↑Linuxが互換している(？)Unixが満たすべき仕様・bashもPOSIX互換を標榜している(追加機能もいっぱいある)
 
 ## 書籍
 [詳解UNIXプログラミング(原題: Advanced Programming in the UNIX Environment)](https://www.amazon.co.jp/dp/4798134880/?coliid=I2SYHWXFFU6PKD&colid=36BZO7MSE5U02&psc=0&ref_=list_c_wl_lv_ov_lig_dp_it)\
