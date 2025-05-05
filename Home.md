@@ -151,7 +151,7 @@ char	*ft_strndup(const char *s, size_t n)
 [コマンドラインツールを書くなら知っておきたい Bash の 予約済み Exit Code #Zsh - Qiita](https://qiita.com/Linda_pp/items/1104d2d9a263b60e104b)\
 [低レイヤを知りたい人のためのCコンパイラ作成入門](https://www.sigbus.info/compilerbook)\
 [構文解析 - アルゴリズム講習会](https://dai1741.github.io/maximum-algo-2012/docs/parsing/)
-[POSIX.1-2024 仕様書](https://pubs.opengroup.org/onlinepubs/9799919799/)
+[POSIX.1-2024 仕様書](https://pubs.opengroup.org/onlinepubs/9799919799/)\
 ↑Linuxが互換を目指している(た？)Unixが満たすべき仕様・bashもPOSIX互換を標榜している(追加機能もいっぱいある)
 
 ## 書籍
