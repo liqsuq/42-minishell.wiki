@@ -1,5 +1,3 @@
-※未完成
-
 ```
 #include <stdlib.h>
 #include <unistd.h>
@@ -32,6 +30,15 @@ static void	xpipe(int *fd)
 		fatal_error();
 }
 
+static int xdup(int fd)
+{
+	int newfd = dup(fd);
+
+	if (newfd < 0)
+		fatal_error();
+	return (newfd);
+}
+
 static void	xdup2(int oldfd, int newfd)
 {
 	if (dup2(oldfd, newfd) < 0)
@@ -44,37 +51,26 @@ static void	xclose(int fd)
 		fatal_error();
 }
 
-static void	move_fd(int src, int dst)
+static void xwait(void)
 {
-	xdup2(src, dst);
-	xclose(src);
+	if (wait(NULL) < 0)
+		fatal_error();
 }
 
-static void builtin_cd(int argc, char **argv)
+static void builtin_cd(char **argv, int start, int end)
 {
-	if (argc != 2)
-	{
+	if (end - start != 2)
 		ft_putstr_fd("error: cd: bad arguments\n", 2);
-		exit(1);
-	}
-	if (chdir(argv[1]) < 0)
+	else if (chdir(argv[start + 1]) < 0)
 	{
 		ft_putstr_fd("error: cd: cannot change directory to ", 2);
-		ft_putstr_fd(argv[1], 2);
+		ft_putstr_fd(argv[start + 1], 2);
 		ft_putstr_fd("\n", 2);
-		exit(1);
 	}
-	exit(0);
+	
 }
 
-static int is_pipe(char *str)
-{
-	if (str == NULL)
-		return (0);
-	return (!strcmp(str, "|"));
-}
-
-static int	exec_cmd(char **argv, int start, int end, char **env)
+static int	execute_command(char **argv, int start, int end, char **env)
 {
 	argv[end] = NULL;
 	execve(argv[start], &argv[start], env);
@@ -84,44 +80,44 @@ static int	exec_cmd(char **argv, int start, int end, char **env)
 	exit(1);
 }
 
-static int run_cmds(char **argv, char **env, int start, int prev_pipe)
-{
-	int end = start;
-	int pipe_fd[2];
-	pid_t pid;
-	
-	while (argv[end] && strcmp(argv[end], "|") && strcmp(argv[end], ";"))
-		end++;
-	if (is_pipe(argv[end]))
-		xpipe(pipe_fd);
-	pid = xfork();
-	if (pid == 0)
-	{
-		if (prev_pipe != -1)
-			move_fd(prev_pipe, STDIN_FILENO);
-		if (argv[end] && !strcmp(argv[end], "|"))
-		{
-			xclose(pipe_fd[0]);
-			move_fd(pipe_fd[1], STDOUT_FILENO);
-		}
-		exec_cmd(argv, start, end, env);
-	}
-	if (prev_pipe != -1)
-		xclose(prev_pipe);
-	if (is_pipe(argv[end]))
-		xclose(pipe_fd[1]);
-	waitpid(pid, NULL, 0);
-	if (argv[end] == NULL)
-		return (0);
-	return (run_cmds(argv, env, end + 1, is_pipe(argv[end]) ? pipe_fd[0] : -1));
-}
-
 int main(int argc, char **argv, char **env)
 {
-	if (argc < 2)
-		return (0);
-	else if (strcmp(argv[1], "cd") == 0)
-		builtin_cd(argc, argv);
-	return (run_cmds(argv, env, 1, -1));
+	int pipefd[2];
+
+	int tmpfd = xdup(STDIN_FILENO);
+	int i = 1;
+	while (i < argc)
+	{
+		int j = i;
+		while (argv[j] && strcmp(argv[j], "|") && strcmp(argv[j], ";"))
+			j++;
+		if (argv[i] && strcmp(argv[i], "cd") == 0)
+			builtin_cd(argv, i, j);
+		else if (argv[j] && strcmp(argv[j], "|") == 0)
+		{
+			xpipe(pipefd);
+			if (xfork() == 0)
+			{
+				xclose(pipefd[0]);
+				xdup2(pipefd[1], STDOUT_FILENO);
+				xclose(pipefd[1]);
+				execute_command(argv, i, j, env);
+			}
+			xclose(pipefd[1]);
+			xdup2(pipefd[0], STDIN_FILENO);
+			xclose(pipefd[0]);
+			xwait();
+		}
+		else
+		{
+			if (xfork() == 0)
+				execute_command(argv, i, j, env);
+			xdup2(tmpfd, STDIN_FILENO);
+			xwait();
+		}
+		i = j + 1;
+	}
+	xclose(tmpfd);
+	return (0);
 }
 ```
