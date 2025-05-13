@@ -67,7 +67,6 @@ static void builtin_cd(char **argv, int start, int end)
 		ft_putstr_fd(argv[start + 1], 2);
 		ft_putstr_fd("\n", 2);
 	}
-	
 }
 
 static int	execute_command(char **argv, int start, int end, char **env)
