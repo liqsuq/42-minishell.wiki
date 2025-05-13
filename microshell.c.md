@@ -1,5 +1,3 @@
-\# "error: fatal\n"はそこまで真剣に見てないかも
-
 ```
 #include <stdlib.h>
 #include <unistd.h>
