@@ -53,7 +53,7 @@ static void	xclose(int fd)
 
 static void xwait(void)
 {
-	if (wait(NULL) < 0)
+	if (waitpid(-1, NULL, 0) < 0)
 		fatal_error();
 }
 
@@ -73,10 +73,12 @@ static void builtin_cd(char **argv, int start, int end)
 static int	execute_command(char **argv, int start, int end, char **env)
 {
 	argv[end] = NULL;
-	execve(argv[start], &argv[start], env);
-	ft_putstr_fd("error: cannot execute ", 2);
-	ft_putstr_fd(argv[start], 2);
-	ft_putstr_fd("\n", 2);
+	if (argv[start] && execve(argv[start], &argv[start], env) < 0)
+	{
+		ft_putstr_fd("error: cannot execute ", 2);
+		ft_putstr_fd(argv[start], 2);
+		ft_putstr_fd("\n", 2);
+	}
 	exit(1);
 }
 
