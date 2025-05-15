@@ -46,6 +46,10 @@
 7. PRをmainにマージする
 <img alt="merge" src="https://github.com/user-attachments/assets/ef928ccb-23dc-4c74-b38c-23d73efbc612" width="50%">
 
+
+# git主要コマンド
+<img alt="git主要コマンド" src="https://github.com/user-attachments/assets/a0eee6b6-f005-4394-8d90-e95b1405704e" width="80%">
+
 # コマンドに渡された引数を確認する(print_args)
 print_args.c:
 ```
