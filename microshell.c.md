@@ -4,19 +4,19 @@
 #include <string.h>
 #include <sys/wait.h>
 
-static void	ft_putstr_fd(char *str, int fd)
+static void ft_putstr_fd(char *str, int fd)
 {
 	while (*str)
 		write(fd, str++, 1);
 }
 
-static void	fatal_error(void)
+static void fatal_error(void)
 {
 	ft_putstr_fd("error: fatal\n", 2);
 	exit(1);
 }
 
-static pid_t	xfork(void)
+static pid_t xfork(void)
 {
 	pid_t pid = fork();
 	if (pid < 0)
@@ -24,7 +24,7 @@ static pid_t	xfork(void)
 	return (pid);
 }
 
-static void	xpipe(int *fd)
+static void xpipe(int *fd)
 {
 	if (pipe(fd) < 0)
 		fatal_error();
@@ -39,13 +39,13 @@ static int xdup(int fd)
 	return (newfd);
 }
 
-static void	xdup2(int oldfd, int newfd)
+static void xdup2(int oldfd, int newfd)
 {
 	if (dup2(oldfd, newfd) < 0)
 		fatal_error();
 }
 
-static void	xclose(int fd)
+static void xclose(int fd)
 {
 	if (close(fd) < 0)
 		fatal_error();
@@ -69,7 +69,7 @@ static void builtin_cd(char **argv, int start, int end)
 	}
 }
 
-static int	execute_command(char **argv, int start, int end, char **env)
+static int execute_command(char **argv, int start, int end, char **env)
 {
 	argv[end] = NULL;
 	if (argv[start] && execve(argv[start], &argv[start], env) < 0)
